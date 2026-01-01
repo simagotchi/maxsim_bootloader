@@ -14,4 +14,7 @@ TAG=latest
 docker rmi ${ORG}/${IMAGE_NAME}:${TAG} || true
 docker build -t ${ORG}/${IMAGE_NAME}:${TAG} .
 
-docker run -it --rm -v $(pwd)/u-boot:/src -w /src ${ORG}/${IMAGE_NAME}:${TAG} ./build.sh
+[[ -e "output" ]] && rm -r output
+mkdir -p output
+
+docker run --rm -v $(pwd)/output:/out -v $(pwd)/u-boot:/src -w /src ${ORG}/${IMAGE_NAME}:${TAG} ./build.sh
