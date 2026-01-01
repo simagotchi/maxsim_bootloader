@@ -7,6 +7,7 @@ RUN apt update &&\
     zlib1g-dev \
     bc \
     kmod \
+    openssl \
     u-boot-tools \
     device-tree-compiler \
     texinfo \
