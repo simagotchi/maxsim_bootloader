@@ -63,6 +63,7 @@ function process_args()
       menuconfig)
         RUN_MENUCONFIG=y
         shift 1
+      ;;
     esac
   done
 }
